@@ -1,6 +1,6 @@
 ## Welcome to the aquarius-sdk-net wiki!
 
-1. Roadmap
+### Roadmap
 
 The goal of the AQUARIUS SDK is to enable easy integration from .NET with public APIs from the entire AQUARIUS platform of products.
 - AQUARIUS Time-Series (available now)
@@ -9,7 +9,7 @@ The goal of the AQUARIUS SDK is to enable easy integration from .NET with public
 
 The SDK is currently targeting .NET 4.6.2, with a goal of supporting the [.NET Standard 1.3 spec](https://github.com/dotnet/standard/blob/master/docs/versions.md) to reach the largest client audience.
 
-2. Getting started
+### Getting started
 
 Make sure your application is targeting the .NET 4.6.2 Framework.
 
@@ -17,16 +17,18 @@ Make sure your application is targeting the .NET 4.6.2 Framework.
 
 This will install the Aquarius.SDK package, and its dependencies.
 
-3. AQTS client concepts
+The main assembly consumed by your code will be `Aquarius.Client.dll`.
+
+1. AQTS client concepts
     1. [[Authentication]]
-	2. [[Standard Request/Response DTO Pattern]]
-	3. [[Error Handling]]
-	4. [[Service Models]]
-	5. [[Helper classes]]
-	6. [[Version checking]]
-	7. [[Adaptive polling]]
-	8. [[Unit testing your integration]]
-4. AQTS code examples
+    2. [[Standard Request/Response DTO Pattern]]
+    3. [[Error Handling]]
+    4. [[Service Models]]
+    5. [[Helper classes]]
+    6. [[Version checking]]
+    7. [[Adaptive polling]]
+    8. [[Unit testing your integration]]
+2. AQTS code examples
     1. [[Finding the unique ID of a time-series]]
     2. [[Creating a time-series]]
     3. [[Appending points to a time-series]]
