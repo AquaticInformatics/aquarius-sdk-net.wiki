@@ -3,14 +3,16 @@ The [AquariusServerVersion](https://github.com/AquaticInformatics/aquarius-sdk-n
 If your integration needs to adapt its behaviour based on the server version, this class can sometimes help you work around release-specific quirks.
 
 ```C#
-private static readonly AquariusServerVersion NewApiExistsVersion = new AquariusServerVersion("17.3");
+// Eg. Assume that AQTS 2017.3 introduced a new Foo operation on the Publish API
+private static readonly AquariusServerVersion FooApiExistsVersion
+                                              = new AquariusServerVersion("17.3");
 ...
-if (client.ServerVersion.IsLessThan(NewApiExistsVersion))
+if (client.ServerVersion.IsLessThan(FooApiExistsVersion))
 {
     // We know we're talking to an older AQTS, which won't have the new API, so don't even try to send the request
     return;
 }
 
-// Go ahead and issue the request
+// The request should be valid, so go ahead and issue it
 var response = new client.PublishClient.Get(new FooRequest());
 ```
