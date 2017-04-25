@@ -2,7 +2,7 @@ The `Aquarius.TimeSeries.Client` namespace includes a few helper classes/methods
 
 ### IAquariusClient.ServerVersion
 
-The connected client contains a `ServerVersion` property which describes exact version of the AQTS server to which it connected.
+The connected client contains a `ServerVersion` property which describes exact version of the AQTS server to which it connected. See [Version Checking](../Version-Checking) for more details
 
 ```C#
 using(var client = AquariusClient.CreateConnectedClient("myserver", "myuser", "mypassword"))
