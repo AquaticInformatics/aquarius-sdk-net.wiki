@@ -2,12 +2,12 @@
 
 ### Roadmap
 
-The goal of the AQUARIUS SDK is to enable easy integration from .NET with public APIs from the entire AQUARIUS platform of products.
+The goal of the AQUARIUS SDK is to enable easy integration from .NET with public APIs from the entire AQUARIUS suite of products.
 - AQUARIUS Time-Series (available now)
 - AQUARIUS Samples (coming soon)
 - AQUARIUS WebPortal (coming soon)
 
-The SDK is currently targeting .NET 4.6.2, with a goal of supporting the [.NET Standard 1.3 spec](https://github.com/dotnet/standard/blob/master/docs/versions.md) to reach the largest client audience.
+The SDK is currently targeting .NET 4.6.2, with a goal of supporting the [.NET Standard 1.3 spec](https://github.com/dotnet/standard/blob/master/docs/versions.md) to reach the largest customer audience.
 
 ### Getting started
 
