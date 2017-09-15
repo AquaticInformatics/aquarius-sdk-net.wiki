@@ -8,7 +8,7 @@ Base URL | `IAquariusClient` property | Namespace
 `/AQUARIUS/Acquisition/v2` | `client.AcquisitionClient` | Aquarius.TimeSeries.Client.ServiceModels.Acquisition
 `/AQUARIUS/Provisioning/v1` | `client.ProvisioningClient` | Aquarius.TimeSeries.Client.ServiceModels.Provisioning
 
-Each request DTO also has a `Route["/path"]` attribute, which contains enough information for the underlying Service.Client library to route the HTTP request to the appropriate operation.
+Each request DTO also has a `Route["/path"]` attribute, which contains enough information for the underlying ServiceStack.Client library to route the HTTP request to the appropriate operation.
 
 ### Make sure you send the request to the correct endpoint!
 
