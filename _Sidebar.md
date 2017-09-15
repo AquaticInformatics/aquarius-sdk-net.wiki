@@ -11,6 +11,8 @@
 2. AQTS code examples
     1. [[Finding the unique ID of a time-series]]
     2. [[Creating a time-series]]
-    3. [[Appending points to a time-series]]
-    4. [[Monitoring changes to a time-series]]
-    5. [[Retrieving all the locations on an AQTS server]]
+    3. [[Appending points to a basic time-series]]
+    4. [[Appending points to a reflected time-series]]
+    5. [[Monitoring changes to a time-series]]
+    6. [[Retrieving all the locations on an AQTS server]]
+    7. [[Uploading an external report using curl]]
