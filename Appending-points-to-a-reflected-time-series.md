@@ -7,7 +7,7 @@ Appending points to a reflected time-series is very similar to [appending points
 - Reflected points have an optional `GradeCode` property
 - Reflected points have an optional `Qualifiers` property
 
-## Remember: `TimeRange.End` is the first time outside the time range!
+### Remember: `TimeRange.End` is the first time outside the time range!
 
 `TimeRange.Start` <= `Points` < `TimeRange.End`
 
@@ -42,5 +42,64 @@ var timeRange = new Interval(
     points.Last().Time.GetValueOrDefault().PlusTicks(1) // Now the End value is one Instant beyond the last point
 );
 ```
+
+### Replacing all subsequent points
+
+```C#
+var timeRange = new Interval(points.First().Time.GetValueOrDefault(), Instant.MaxValue);
+```
+
+Use the `Instant.MaxValue` constant to specify the end of time.
+
+### Replacing all existing points
+
+```C#
+var timeRange = new Interval(Instant.MinValue, Instant.MaxValue);
+```
+
+Use the `Instant.MinValue` constant to specify the beginning of time.
+
+## AppendReflectedPoints()
+
+The `AppendReflectedPoints()` method below will append two points to a reflected time-series, replacing any existing points that lie between the points.
+
+```C#
+using Aquarius.TimeSeries.Client;
+using NodaTime;
+using TimeSeriesPoint = Aquarius.TimeSeries.Client.ServiceModels.Acquisition.TimeSeriesPoint;
+
+private IAquariusClient _client;
+
+private void AppendReflectedPoints(string timeSeriesIdentifier)
+{
+    var uniqueId = GetTimeSeriesUniqueId(timeSeriesIdentifier);
+    var points = new List<ReflectedTimeSeriesPoint>
+    {
+        // World Water Day is March 22nd of every year. 2017 was the 24th celebration
+        // Append two "World Water Day" points, one from 2016 and one from 2017
+        new ReflectedTimeSeriesPoint { Time = Instant.FromUtc(2016, 3, 22, 0, 0, 0), Value = 23},
+        new ReflectedTimeSeriesPoint { Time = Instant.FromUtc(2017, 3, 22, 0, 0, 0), Value = 24},
+    };
+    var timeRange = new Interval(
+        points.First().Time.GetValueOrDefault(),
+        points.Last().Time.GetValueOrDefault().PlusTicks(1)
+    );
+
+    Console.WriteLine($"Appending {points.Count} to timeSeriesUniqueId={uniqueId:N} starting at {points.First().Time}");
+
+    var stopwatch = Stopwatch.StartNew();
+
+    var result = _client.AcquisitionClient.RequestAndPollUntilComplete(
+        client => client.Post(new PostReflectedTimeSeries { UniqueId = uniqueId, Points = points, TimeRange = timeRange }),
+        (client, response) => client.Get(new GetTimeSeriesAppendStatus { AppendRequestIdentifier = response.AppendRequestIdentifier }),
+        polledStatus => polledStatus.AppendStatus != AppendStatusCode.Pending);
+
+    if (result.AppendStatus != AppendStatusCode.Completed)
+        throw new Exception($"Unexpected append status={result.AppendStatus}");
+
+    Console.WriteLine($"Appended {result.NumberOfPointsAppended} points (deleting {result.NumberOfPointsDeleted} points) in {stopwatch.ElapsedMilliseconds / 1000.0:F1} seconds.");
+}
+```
+
 
 
