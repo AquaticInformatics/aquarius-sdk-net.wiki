@@ -36,4 +36,4 @@ The main assembly consumed by your code will be `Aquarius.Client.dll`.
     4. [[Appending points to a reflected time-series]]
     5. [[Monitoring changes to a time-series]]
     6. [[Retrieving all the locations on an AQTS server]]
-    7. [[Uploading an external report using curl]]
+    7. [[Uploading an external report]]
