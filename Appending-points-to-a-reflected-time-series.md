@@ -100,6 +100,3 @@ private void AppendReflectedPoints(string timeSeriesIdentifier)
     Console.WriteLine($"Appended {result.NumberOfPointsAppended} points (deleting {result.NumberOfPointsDeleted} points) in {stopwatch.ElapsedMilliseconds / 1000.0:F1} seconds.");
 }
 ```
-
-
-
