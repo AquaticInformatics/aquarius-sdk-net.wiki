@@ -16,7 +16,7 @@ If an error/exception occurs on the client during step 3, that's OK, since the c
 The `MonitorTimeSeries()` method below will monitor a time-series for changes, and log any newly changed points as they are detected.
 
 Basic logic:
-- Use the [GetTimeSeriesUniqueId()](../Finding-the-unique-ID-of-a-time-series#gettimeseriesuniqueid) example method to the get the unique ID of the target time-series
+- Use the [GetTimeSeriesUniqueId()](./Finding-the-unique-ID-of-a-time-series#gettimeseriesuniqueid) example method to the get the unique ID of the target time-series
 - Just persist a "changes since token" in memory (start from 2 hours ago)
 - Loop:
   - Issue a `GET /GetTimeSeriesUniqueIdList` request for the location that owns the time-series, adding the persisted token as the `ChangesSinceToken` value
