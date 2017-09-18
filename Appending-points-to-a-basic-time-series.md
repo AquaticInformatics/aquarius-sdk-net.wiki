@@ -5,7 +5,7 @@ Uses the Acquisition API to queue up an append request job and poll the server u
 The `AppendPoints()` method below will append points to a time-series and wait for the points to be appended.
 
 Basic logic:
-- Use the [GetTimeSeriesUniqueId()](../Finding-the-unique-ID-of-a-time-series#gettimeseriesuniqueid) example method to the get the unique ID of the target time-series
+- Use the [GetTimeSeriesUniqueId()](./Finding-the-unique-ID-of-a-time-series#gettimeseriesuniqueid) example method to the get the unique ID of the target time-series
 - Create a "fake" list of single point in time. Here we use March 22nd, World Water Day.
 - Use the `RequestAndPollUntilComplete()` method to efficiently queue the job and poll until it completes. See [Adaptive Polling](../Adaptive-polling) for details
 - Throw an exception when something goes wrong
