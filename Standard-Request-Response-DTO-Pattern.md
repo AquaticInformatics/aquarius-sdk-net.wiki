@@ -29,7 +29,7 @@ using Aquarius.TimeSeries.Client;
 using Aquarius.TimeSeries.Client.ServiceModels.Publish;
 ...
 var request = new TimeSeriesDescriptionServiceRequest {LocationIdentifier = "TheRiver"};
-var response = client.PublishClient.Get(request);
+var response = client.Publish.Get(request);
 
 Console.WriteLine($"There are {response.TimeSeriesDescriptions.Count} time-series at {request.LocationIdentifier}");
 ```
