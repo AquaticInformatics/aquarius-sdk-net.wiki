@@ -51,7 +51,7 @@ private Guid CreateBasicTimeSeries(string parameterIdentifier, string label, str
     var defaultMonitoringMethod = GetDefaultMonitoringMethod();
     var parameter = GetParameter(parameterIdentifier);
 
-    return _client.ProvisioningClient
+    return _client.Provisioning
         .Post(new PostBasicTimeSeries
         {
             LocationUniqueId = locationUniqueId,
@@ -67,7 +67,7 @@ private Guid CreateBasicTimeSeries(string parameterIdentifier, string label, str
 
 private Guid GetLocationUniqueId(string locationIdentifier)
 {
-    return _client.PublishClient
+    return _client.Publish
         .Get(new LocationDescriptionListServiceRequest {LocationIdentifier = locationIdentifier})
         .LocationDescriptions
         .Single(locationDescription => locationDescription.Identifier == locationIdentifier)
@@ -76,7 +76,7 @@ private Guid GetLocationUniqueId(string locationIdentifier)
 
 private MonitoringMethod GetDefaultMonitoringMethod()
 {
-    return _client.ProvisioningClient
+    return _client.Provisioning
         .Get(new GetMonitoringMethods())
         .Results
         .Single(monitoringMethod => monitoringMethod.ParameterUniqueId == Guid.Empty);
@@ -84,7 +84,7 @@ private MonitoringMethod GetDefaultMonitoringMethod()
 
 private Parameter GetParameter(string parameterIdentifier)
 {
-    return _client.ProvisioningClient
+    return _client.Provisioning
         .Get(new GetParameters())
         .Results
         .Single(parameter => parameter.Identifier == parameterIdentifier);
