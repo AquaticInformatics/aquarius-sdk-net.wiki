@@ -31,14 +31,14 @@ private Guid UploadExternalReport(string locationIdentifier, string pathToFile, 
         Title = reportTitle
     };
 
-    return _client.AcquisitionClient
+    return _client.Acquisition
         .PostFileWithRequest(new FileInfo(pathToFile), request)
         .ReportUniqueId;
 }
 
 private Guid GetLocationUniqueId(string locationIdentifier)
 {
-    return _client.PublishClient
+    return _client.Publish
         .Get(new LocationDataServiceRequest {LocationIdentifier = locationIdentifier})
         .UniqueId;
 }
