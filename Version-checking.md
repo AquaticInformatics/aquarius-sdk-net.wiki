@@ -14,7 +14,7 @@ if (client.ServerVersion.IsLessThan(FooApiExistsVersion))
 }
 
 // The request should be valid, so go ahead and issue it
-var response = new client.PublishClient.Get(new FooRequest());
+var response = new client.Publish.Get(new FooRequest());
 ```
 
 ### Version comparison rules
