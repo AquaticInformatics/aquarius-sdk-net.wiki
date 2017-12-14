@@ -41,7 +41,7 @@ private void MonitorTimeSeries(string timeSeriesIdentifier)
             ChangesSinceToken = changesSinceTime.ToDateTimeUtc(),
             LocationIdentifier = location
         };
-        var response = _client.PublishClient.Get(request);
+        var response = _client.Publish.Get(request);
 
         var nextToken = Instant.FromDateTimeUtc(response.NextToken ?? DateTime.UtcNow.AddHours(-1));
         changesSinceTime = nextToken;
@@ -59,7 +59,7 @@ private void MonitorTimeSeries(string timeSeriesIdentifier)
 
         if (targetTimeSeries?.FirstPointChanged != null)
         {
-            var changedPoints = _client.PublishClient
+            var changedPoints = _client.Publish
                 .Get(new TimeSeriesDataCorrectedServiceRequest
                 {
                     TimeSeriesUniqueId = uniqueId,
