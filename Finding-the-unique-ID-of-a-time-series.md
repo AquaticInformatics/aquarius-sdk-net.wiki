@@ -31,7 +31,7 @@ public Guid GetTimeSeriesUniqueId(string timeSeriesIdentifier)
 
     var location = ParseLocationIdentifier(timeSeriesIdentifier);
 
-    var response = _client.PublishClient.Get(new TimeSeriesDescriptionServiceRequest {LocationIdentifier = location});
+    var response = _client.Publish.Get(new TimeSeriesDescriptionServiceRequest {LocationIdentifier = location});
 
     var timeSeriesDescription = response.TimeSeriesDescriptions.FirstOrDefault(t => t.Identifier == timeSeriesIdentifier);
 
