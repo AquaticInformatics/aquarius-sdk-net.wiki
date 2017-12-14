@@ -42,9 +42,9 @@ public class MyClassTests
         _mockProvisioningClient = Substitute.For<IServiceClient>();
         _mockAcquisitionClient = Substitute.For<IServiceClient>();
 
-        _mockClient.PublishClient.Returns(_mockPublishClient);
-        _mockClient.ProvisioningClient.Returns(_mockProvisioningClient);
-        _mockClient.AcquisitionClient.Returns(_mockAcquisitionClient);
+        _mockClient.Publish.Returns(_mockPublishClient);
+        _mockClient.Provisioning.Returns(_mockProvisioningClient);
+        _mockClient.Acquisition.Returns(_mockAcquisitionClient);
     }
 
     ...
@@ -69,7 +69,7 @@ _mockProvisioningClient
     .Returns(new ParametersResponse { Results = parameters });
 
 // This will simulate the HTTP request/response sequence
-var response = _mockClient.ProvisioningClient.Get(new GetParameters());
+var response = _mockClient.Provisioning.Get(new GetParameters());
 
 // Now make an assertion about the expected results
 response.Results.ShouldAllBeEquivalentTo(parameters);
@@ -91,7 +91,7 @@ _mockProvisioningClient
     .ThrowsForAnyArgs(new WebSeviceException("Not Found"));
 
 // This action should throw
-Action action = () => _mockClient.ProvisioningClient.Get(new GetParameters());
+Action action = () => _mockClient.Provisioning.Get(new GetParameters());
 
 // Let's make sure it throws
 action.ShouldThrow<WebServiceException>();
