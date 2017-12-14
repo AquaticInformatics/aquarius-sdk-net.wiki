@@ -7,8 +7,8 @@ The recommended usage of the `AquariusClient` class is to wrap it in a `using ()
 ```C#
 using(var client = AquariusClient.CreateConnectedClient("myserver", "myuser", "mypassword"))
 {
-    var parameters = client.ProvisingingClient.Get(new GetParameters()).Results;
-    var methods = client.PublishClient.Get(new MonitoringMethodListServiceRequest()).MonitoringMethods;
+    var parameters = client.Provisinging.Get(new GetParameters()).Results;
+    var methods = client.Publish.Get(new MonitoringMethodListServiceRequest()).MonitoringMethods;
     
     Console.WriteLine($"There are {parameters.Count} parameters and {methods.Count} methods.");
 }
@@ -31,7 +31,7 @@ public List<Parameter> GetAllParameters()
 {
     using(_client.SessionKeepAlive())
     {
-        return _client.ProvisioningClient.Get(new GetParameters()).Results;
+        return _client.Provisioning.Get(new GetParameters()).Results;
     }
 }
 ```
