@@ -30,7 +30,7 @@ private void AppendPoints(string timeSeriesIdentifier)
 
     var stopwatch = Stopwatch.StartNew();
 
-    var result = _client.AcquisitionClient.RequestAndPollUntilComplete(
+    var result = _client.Acquisition.RequestAndPollUntilComplete(
         client => client.Post(new PostTimeSeriesAppend { UniqueId = uniqueId, Points = points }),
         (client, response) => client.Get(new GetTimeSeriesAppendStatus { AppendRequestIdentifier = response.AppendRequestIdentifier }),
         polledStatus => polledStatus.AppendStatus != AppendStatusCode.Pending);
