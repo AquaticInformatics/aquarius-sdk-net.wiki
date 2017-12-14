@@ -10,7 +10,7 @@ Use the Publish API to retrieve all the locations on an AQTS server.
 A single `GET /GetLocationDescriptionList` request with all the default request properties will quickly return some summary information about each location in the system. This information includes the location name, location identifier (shown in time-series identifiers), location uniqueId, and location folder.
 
 ```C#
-var locationDescriptions = _client.PublishClient
+var locationDescriptions = _client.Publish
     .Get(new LocationDescriptionListServiceRequest())
     .LocationDescriptions;
 ```
@@ -33,14 +33,14 @@ Reasonable batch sizes are usually 100 or 200 requests per batch, not thousands 
 Retrieving all the Publish API info for a system with 5K locations in batches of 100 typically takes around 2-3 minutes.
 
 ```C#
-var locationDescriptions = _client.PublishClient
+var locationDescriptions = _client.Publish
     .Get(new LocationDescriptionListServiceRequest())
     .LocationDescriptions;
 
 const int batchSize = 100;
 
 var locationDetails = _client.SendBatchRequests<LocationDataServiceRequest, LocationDataServiceResponse>(
-    _client.PublishClient,
+    _client.Publish,
     batchSize,
     locationDescriptions.Select(location => new LocationDataServiceRequest {LocationIdentifier = location.Identifier}));
 ```
