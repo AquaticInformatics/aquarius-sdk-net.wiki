@@ -89,7 +89,7 @@ private void AppendReflectedPoints(string timeSeriesIdentifier)
 
     var stopwatch = Stopwatch.StartNew();
 
-    var result = _client.AcquisitionClient.RequestAndPollUntilComplete(
+    var result = _client.Acquisition.RequestAndPollUntilComplete(
         client => client.Post(new PostReflectedTimeSeries { UniqueId = uniqueId, Points = points, TimeRange = timeRange }),
         (client, response) => client.Get(new GetTimeSeriesAppendStatus { AppendRequestIdentifier = response.AppendRequestIdentifier }),
         polledStatus => polledStatus.AppendStatus != AppendStatusCode.Pending);
