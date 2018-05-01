@@ -18,3 +18,4 @@
     7. [[Uploading an external report]]
 3. Troubleshooting tips
     1. [[Capture your HTTP traffic]]
+    2. [[Logging error responses]]
