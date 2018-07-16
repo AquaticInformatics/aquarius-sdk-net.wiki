@@ -1,5 +1,9 @@
 The Publish API Reference Guide describes a "changes since" pattern available for locations, time-series, rating-models, and field-visits. Browse to the Publish endpoint on your AQTS server to read the detailed online documentation for this feature.
 
+### See the [TimeSeriesChangeMonitor](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/SdkExamples/TimeSeriesChangeMonitor) project for a working code example
+
+The [TimeSeriesChangeMonitor](https://github.com/AquaticInformatics/examples/tree/master/TimeSeries/PublicApis/SdkExamples/TimeSeriesChangeMonitor) project in the [examples](https://github.com/AquaticInformatics/examples) repo uses the "changes since" API pattern to monitor a configurable set of time-series for any changes. Running this tool and examining its source code can be helpful to understanding this "changes since" concept.
+
 ### Changes-since concept
 The idea behind the "changes since" pattern is to enable multiple clients to synchronize their state with the state of the AQTS server, without requiring AQTS to store any extra per-client information.
 
