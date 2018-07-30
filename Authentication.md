@@ -7,7 +7,7 @@ using(var client = AquariusClient.CreateConnectedClient("myserver", "myuser", "m
 }
 ```
 
-The `IAquariusClient` interface implements `IDisposable`, so wrapping it in a `using(...)` statement is the preferred method to ensure proper resource handling. The authenticated session will be deleted by a `POST /session` request when the `Dispose()` method is invoked.
+The `IAquariusClient` interface implements `IDisposable`, so wrapping it in a `using(...)` statement is the preferred method to ensure proper resource handling. The authenticated session will be deleted by a `DELETE /session` request when the `Dispose()` method is invoked.
 
 If the supplied credentials are not valid, the `CreateConnectedClient()` method will throw an exception.
 
