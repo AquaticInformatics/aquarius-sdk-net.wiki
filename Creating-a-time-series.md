@@ -99,7 +99,7 @@ private static Duration GapToleranceForInterpolationType(InterpolationType inter
 
 private static int _defaultGapToleranceMinutes = 0; // TODO: change this as needed
 
-private static readonly Duration NoGaps = Duration.FromTicks(Int64.MaxValue);
+private static readonly Duration NoGaps = DurationExtensions.MaxGapDuration; // Equivalent to the JSON "MaxDuration" constant.
 
 private static readonly InterpolationType[] InterpolationTypesWithNoGaps =
 {
