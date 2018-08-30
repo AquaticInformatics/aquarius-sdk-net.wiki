@@ -6,7 +6,7 @@ The `CreateBasicTimeSeries()` method below will take a `<Parameter>.<Label>@<Loc
 
 Basic logic:
 
-- Use a regular express to parse the identifier string into its parameter, label, and location string components
+- Use a regular expression to parse the identifier string into its parameter, label, and location string components
 - Get the matching location uniqueID from the Publish API
 - Get the default monitoring method code from the Provisioning API
 - Get the matching parameter DTO from the Provisioning API
