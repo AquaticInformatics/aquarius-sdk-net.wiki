@@ -14,7 +14,7 @@ Basic logic:
 - Use a configurable default gap-tolerance when possible
 - Make the POST request on the Provisioning API to create the time-series
 - Return the unique ID of the created time-series.
-- Throw an exception is something goes wrong
+- Throw an exception if something goes wrong
 
 ```C#
 using System;
