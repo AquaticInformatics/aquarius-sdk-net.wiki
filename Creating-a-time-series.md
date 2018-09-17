@@ -112,3 +112,7 @@ private static readonly InterpolationType[] InterpolationTypesWithNoGaps =
 ### Creating a Reflected time-series instead of a Basic time-series
 
 Use the same logic as above, except use the `PostReflectedTimeSeries` request DTO instead of the `PostBasicTimeSeries` request DTO.
+
+## Other code examples for creating time-series
+
+The [TimeSeriesCreator.cs](https://github.com/AquaticInformatics/examples/blob/master/TimeSeries/PublicApis/SdkExamples/PointZilla/TimeSeriesCreator.cs) class contains code for both creating [basic or reflected time-series](https://github.com/AquaticInformatics/examples/blob/master/TimeSeries/PublicApis/SdkExamples/PointZilla/TimeSeriesCreator.cs#L71), and for [creating a location](https://github.com/AquaticInformatics/examples/blob/master/TimeSeries/PublicApis/SdkExamples/PointZilla/TimeSeriesCreator.cs#L43).
