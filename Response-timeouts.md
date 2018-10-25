@@ -8,7 +8,7 @@ A `JsonServiceClient` object has two properties which control the timeout behavi
 public class JsonServiceClient
 {
     public TimeSpan? Timeout { get; set; }          // Time until first byte received.
-    public TimeSpan? ReadWriteTimeout { get; set; } // Time to read entire response stream.
+    public TimeSpan? ReadWriteTimeout { get; set; } // Time to read entire response.
     ...
 }
 ```
