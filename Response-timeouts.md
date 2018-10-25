@@ -7,11 +7,14 @@ A `JsonServiceClient` object has two properties which control the timeout behavi
 ```C#
 public class JsonServiceClient
 {
-    public TimeSpan? Timeout { get; set; }          // Time until first byte received. Defaults to 1 minute 40 seconds.
-    public TimeSpan? ReadWriteTimeout { get; set; } // Time to read entire response stream. Defaults to 5 minutes.
+    public TimeSpan? Timeout { get; set; }          // Time until first byte received.
+    public TimeSpan? ReadWriteTimeout { get; set; } // Time to read entire response stream.
     ...
 }
 ```
+
+- `Timeout` defaults to 100 seconds.
+- `ReadWriteTimeout` defaults to 5 minutes.
 
 These two properties control when a [WebException](https://docs.microsoft.com/en-gb/dotnet/api/system.net.webexception?view=netframework-4.7.2) will be thrown. The `webException.Status` property will be set to `WebExceptionStatus.Timeout`.
 
