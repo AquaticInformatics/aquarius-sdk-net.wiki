@@ -18,8 +18,7 @@ The above code would output `Connected to myserver (2017.1.96.0)` when running t
 This class can be used to quickly determine the [AquariusServerType](https://github.com/AquaticInformatics/aquarius-sdk-net/blob/develop/src/Aquarius.Client/TimeSeries/Client/AquariusServerType.cs) of an AQTS system.
 
 ```C#
-var detector = new AquariusSystemDetector();
-var serverType = detector.GetAquariusServerType("myserver");
+var serverType = AquariusSystemDetector.Instance.GetAquariusServerType("myserver");
 
 Console.WriteLine($"myserver is {serverType}");
 ```
