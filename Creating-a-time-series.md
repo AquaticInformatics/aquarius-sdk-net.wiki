@@ -103,7 +103,6 @@ private static readonly Duration NoGaps = DurationExtensions.MaxGapDuration; // 
 
 private static readonly InterpolationType[] InterpolationTypesWithNoGaps =
 {
-    InterpolationType.PrecedingTotals,
     InterpolationType.InstantaneousTotals,
     InterpolationType.DiscreteValues,
 };
