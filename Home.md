@@ -25,7 +25,6 @@ The main assembly consumed by your code will be `Aquarius.Client.dll`.
     3. [[What are the benefits of using the SDK?]]
     4. [[What are the drawbacks of using the SDK?]]
     5. [[Do you have an SDK for programming language X?]]
-    6. [[What are the drawbacks of using the SDK?]]
 1. AQTS client concepts
     1. [[Authentication]]
     2. [[Standard Request/Response DTO Pattern]]
