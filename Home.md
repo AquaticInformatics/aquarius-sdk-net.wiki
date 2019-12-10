@@ -22,9 +22,10 @@ The main assembly consumed by your code will be `Aquarius.Client.dll`.
 0. SDK design philosphy
     1. [[Should I consume the REST API endpoints directly?]]
     2. [[Do I have to use the SDK?]]
-    3. [[What are the benefits of using the SDK?]]
-    4. [[What are the drawbacks of using the SDK?]]
-    5. [[Do you have an SDK for programming language X?]]
+    3. [[Does the SDK change my data?]]
+    4. [[What are the benefits of using the SDK?]]
+    5. [[What are the drawbacks of using the SDK?]]
+    6. [[Do you have an SDK for programming language X?]]
 1. AQTS client concepts
     1. [[Authentication]]
     2. [[Standard Request/Response DTO Pattern]]
