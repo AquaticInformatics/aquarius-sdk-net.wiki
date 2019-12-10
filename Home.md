@@ -19,7 +19,7 @@ This will install the Aquarius.SDK package, and its dependencies.
 
 The main assembly consumed by your code will be `Aquarius.Client.dll`.
 
-### 0. SDK design philosphy
+### 0. SDK design philosophy
 1. [[Should I consume the REST API endpoints directly?]]
 2. [[Do I have to use the SDK?]]
 3. [[Does the SDK change my data?]]
