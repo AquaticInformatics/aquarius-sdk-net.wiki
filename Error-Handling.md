@@ -8,7 +8,7 @@ try
     using(client = AquariusClient.CreateConnectedClient("myserver", "myuser", "mypassword"))
     {
         var request = new LocationDescriptionListServiceRequest {LocationName = "My Location"};
-        var response = client.Publish.Get();
+        var response = client.Publish.Get(request);
 
         Console.WriteLine($"{response.LocationDescriptions.Count} matches found.");
     }
