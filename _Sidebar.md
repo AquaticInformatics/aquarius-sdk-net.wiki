@@ -26,6 +26,7 @@
     7. [[Retrieving all the locations on an AQTS server]]
     8. [[Uploading an external report]]
     9. [[Downloading a visit or location attachment]]
+    10. [[VB.NET Support]]
 3. Troubleshooting tips
     1. [[Capture your HTTP traffic]]
     2. [[Logging error responses]]
