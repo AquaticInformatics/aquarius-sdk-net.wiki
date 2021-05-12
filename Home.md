@@ -7,11 +7,11 @@ The goal of the AQUARIUS SDK is to enable easy integration from .NET with public
 - AQUARIUS Samples (AQS)
 - AQUARIUS WebPortal (AQWP) (coming soon)
 
-The AQUARIUS SDK currently supports two target platforms: .NET 4.5 and [.NET Standard 2.0](https://github.com/dotnet/standard/blob/master/docs/versions.md) to reach the largest customer audience.
+The AQUARIUS SDK currently supports two target platforms: .NET 4.7.2 and [.NET Standard 2.0](https://github.com/dotnet/standard/blob/master/docs/versions.md) to reach the largest customer audience.
 
 ### Getting started
 
-Make sure your application is targeting either the .NET 4.5 Framework, or a .NET Standard 2.0 platform like .NET Core 2.0 or the .NET 4.6.1 Framework.
+Make sure your application is targeting either the .NET 4.7.2 Framework, or a .NET Standard 2.0 platform like .NET Core 2.0, .NET Core 3.0, or .NET 5.
 
 [![Download on NuGet](https://github.com/AquaticInformatics/aquarius-sdk-net/raw/develop/images/installfromnuget.png)](https://www.nuget.org/packages/Aquarius.SDK/)
 
@@ -47,6 +47,8 @@ The main assembly consumed by your code will be `Aquarius.Client.dll`.
 7. [[Retrieving all the locations on an AQTS server]]
 8. [[Uploading an external report]]
 9. [[Downloading a visit or location attachment]]
+10. [[VB.NET Support]]
 ### 3. Troubleshooting tips
 1. [[Capture your HTTP traffic]]
 2. [[Logging error responses]]
+
