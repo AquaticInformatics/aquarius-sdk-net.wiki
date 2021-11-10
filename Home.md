@@ -52,4 +52,12 @@ The main assembly consumed by your code will be `Aquarius.Client.dll`.
 ### 3. Troubleshooting tips
 1. [[Capture your HTTP traffic]]
 2. [[Logging error responses]]
-
+### 4. AQSamples client concepts
+1. [[AQSamples Authentication]]
+2. [[AQSamples Standard Request/Response DTO Pattern]]
+3. [[AQSamples Error Handling]]
+4. [[AQSamples Service Models]]
+5. [[AQSamples Helper classes]]
+6. [[AQSamples Version checking]]
+7. [[AQSamples Paginated GET requests]]
+8. [[AQSamples File uploads]]
