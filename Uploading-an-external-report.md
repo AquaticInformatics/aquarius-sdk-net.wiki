@@ -16,23 +16,23 @@ The bare minimum information required to attach an external report is:
 
 ### Uploading an external report using the SDK's `PostFileWithRequest<TResponse>()` method
 
-The multipart MIME spec is rather complex, but the SDK handles all these complexities for you, by providing a set of `PostFileWithRequest<TResponse>()` methods. The simplest form takes a .NET [FileInfo](https://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k(System.IO.FileInfo);k(TargetFrameworkMoniker-.NETFramework,Version%3Dv4.6.2);k(DevLang-csharp)&rd=true) object as the file to upload.
+The multipart MIME spec is rather complex, but the SDK handles all these complexities for you, by providing a set of `PostFileWithRequest<TResponse>()` methods. The simplest form takes a string pathname for the file to upload. Stream-based variants are also supported.
 
 ```C#
 private IAquariusClient _client;
 
-private Guid UploadExternalReport(string locationIdentifier, string pathToFile, string reportTitle)
+private Guid UploadExternalReport(string locationIdentifier, string pathToFile, string reportTitle = null)
 {
     var locationUniqueId = GetLocationUniqueId(locationIdentifier);
 
     var request = new PostReportAttachment
     {
         LocationUniqueId = locationUniqueId,
-        Title = reportTitle
+        Title = reportTitle ?? "[Untitled report]"
     };
 
     return _client.Acquisition
-        .PostFileWithRequest(new FileInfo(pathToFile), request)
+        .PostFileWithRequest(pathToFile, request)
         .ReportUniqueId;
 }
 
