@@ -38,5 +38,26 @@ When Susan runs TelemetryFeed.exe it will make requests to https://yourorg.aquat
 
 A corporate proxy might intercept the request and might say “that user-agent isn’t one of the allowed programs” (ie it doesn’t look like a browser user agent string from Chrome/Edge/Firefox/Safari) and deny the request.
 
-If your IT department can configure the proxy to allow requests containing the `ServiceStack */Aquarius.Client*` user agent pattern, then your integrations (and any tools downloaded from http://source.aquaticinformatic.com) will automatically be routed through the proxy.
+If your IT department can configure the proxy to allow requests containing the `ServiceStack */Aquarius.Client*` user agent pattern, then your integrations (and any tools downloaded from http://source.aquaticinformatics.com) will automatically be routed through the proxy.
+
+### Can the application config XML have the proxy configuration added?
+
+You can manually configure any .NET application’s config file (yourappname.exe.config) by adding a `<defaultProxy>` node in the `<system.net>` section of the `<configuration>` area.
+
+So that might mean editing `TelemetryFeed.exe.config` to be something like this:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+ <system.net>
+  <defaultProxy>
+   <proxy autoDetect="false" bypassonlocal="false" proxyaddress="http://127.0.0.1:8888/" usesystemdefault="false" />
+  </defaultProxy>
+ </system.net>
+</configuration>
+```
+
+https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/network/defaultproxy-element-network-settings
+
+There are quite a few different settings for proxies, so there might be some trial and error involved.
 
