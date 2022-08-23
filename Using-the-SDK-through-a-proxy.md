@@ -61,3 +61,22 @@ https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/net
 
 There are quite a few different settings for proxies, so there might be some trial and error involved.
 
+### Add some startup code to configure a specific proxy to be used
+C# and VB.NET code can also set a global proxy for the .NET process, before any SDK calls are made (including the AquariusClient.CreateConnectedClient() method), and the SDK will use that configured proxy for all of its requests.
+
+Something like this should do the trick:
+
+```C#
+// This sets a global proxy for the entire process, including all subsequent requests made by the SDK
+GlobalProxySelection.Select = new WebProxy("http://webproxy:80/");
+
+using(var client = AquariusClient.CreateConnectedClient("https://yourorg.aquaticinformatics.net", "me", "sekret"))
+{
+    // Make API requests using the SDK ...
+}
+```
+MSDN has some decent starting places to look into.
+
+- https://docs.microsoft.com/en-us/dotnet/api/system.net.globalproxyselection?view=net-6.0
+- https://docs.microsoft.com/en-us/dotnet/framework/network-programming/proxy-configuration
+
