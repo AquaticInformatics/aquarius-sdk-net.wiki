@@ -31,6 +31,7 @@
 3. Troubleshooting tips
     1. [[Capture your HTTP traffic]]
     2. [[Logging error responses]]
+    3. [[Using the SDK through a proxy]]
 4. AQSamples client concepts
     1. [[AQSamples Authentication]]
     2. [[AQSamples Standard Request/Response DTO Pattern]]
