@@ -23,7 +23,7 @@ using(var client = AquariusClient.CreateConnectedClient("myserver", "myaccesstok
 Authenticated clients generated using OpenID Connect token-based authentication do not have a re-authentication mechanism. The lifetime of access tokens differ between OpenID Connect providers. Once your access token is invalidated, you can "re-authenticate" by issuing another login request against the client.
 
 ```C#
-ClientHelper.Login(client, accessToken);
+client.UpdateAccessToken(accessToken);
 // Continue AQTS public API requests here
 ```
 
